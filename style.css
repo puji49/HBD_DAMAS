@@ -1,0 +1,252 @@
+:root {
+  --bg1: #1b0f3b;
+  --bg2: #3a1a6e;
+  --pink: #ff4fa3;
+  --yellow: #ffd23f;
+  --cyan: #3fe0ff;
+  --green: #55f0a0;
+  --white: #fff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Fredoka", system-ui, sans-serif;
+  color: var(--white);
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 10%, var(--bg2), var(--bg1) 60%) fixed;
+  overflow-x: hidden;
+}
+
+/* bintang berkelip */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff8, transparent),
+    radial-gradient(2px 2px at 120px 90px, #fff6, transparent),
+    radial-gradient(1.5px 1.5px at 200px 160px, #fffa, transparent),
+    radial-gradient(2px 2px at 60px 200px, #fff5, transparent);
+  background-size: 240px 240px;
+  animation: twinkle 4s infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes twinkle { from { opacity: .35 } to { opacity: 1 } }
+
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+#balloons { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+
+.hidden { display: none !important; }
+
+/* ===== KADO ===== */
+#gift-screen {
+  position: relative; z-index: 10;
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 28px; text-align: center; padding: 20px;
+}
+.gift-hint { font-size: 1.3rem; opacity: .9; }
+.gift-tap { font-family: "Pacifico", cursive; font-size: 1.4rem; color: var(--yellow); animation: pulse 1.4s infinite; }
+
+.gift {
+  position: relative; width: 190px; height: 190px;
+  background: none; border: 0; cursor: pointer;
+  animation: wobble 2s infinite;
+  filter: drop-shadow(0 20px 30px #0008);
+}
+.gift-box {
+  position: absolute; bottom: 0; left: 10px; right: 10px; height: 120px;
+  background: linear-gradient(135deg, var(--pink), #c2185b);
+  border-radius: 8px;
+}
+.gift-lid {
+  position: absolute; top: 28px; left: 0; right: 0; height: 52px;
+  background: linear-gradient(135deg, #ff7ac0, var(--pink));
+  border-radius: 8px; z-index: 2;
+  transition: transform .6s cubic-bezier(.3,1.6,.5,1);
+}
+.gift-box::after, .gift-lid::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 30px; margin-left: -15px;
+  background: linear-gradient(var(--yellow), #ffb300);
+}
+.gift-ribbon { position: absolute; top: 0; left: 50%; margin-left: -28px; z-index: 3; width: 56px; height: 40px; }
+.gift-ribbon::before, .gift-ribbon::after {
+  content: ""; position: absolute; top: 4px; width: 30px; height: 30px;
+  border: 8px solid var(--yellow); border-radius: 50% 50% 0 50%;
+}
+.gift-ribbon::before { left: -4px; transform: rotate(-20deg); }
+.gift-ribbon::after { right: -4px; transform: scaleX(-1) rotate(-20deg); }
+.gift.open .gift-lid { transform: translateY(-90px) rotate(-25deg); }
+.gift.open { animation: none; }
+
+@keyframes wobble {
+  0%,100% { transform: rotate(0) scale(1) }
+  20% { transform: rotate(-6deg) scale(1.05) }
+  40% { transform: rotate(6deg) scale(1.05) }
+  60% { transform: rotate(-3deg) }
+  80% { transform: rotate(3deg) }
+}
+@keyframes pulse { 50% { transform: scale(1.08); opacity: .8 } }
+
+/* ===== HERO ===== */
+main { position: relative; z-index: 10; }
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; padding: 30px 16px; gap: 18px;
+}
+.pre { font-size: 1.3rem; letter-spacing: 3px; color: var(--cyan); animation: pop .8s both; }
+.title { display: flex; flex-direction: column; gap: 6px; }
+.line1 {
+  font-size: clamp(1.8rem, 6vw, 3.2rem); font-weight: 700;
+  animation: pop .8s .2s both;
+}
+.line2 {
+  font-family: "Pacifico", cursive;
+  font-size: clamp(3.5rem, 16vw, 9rem); line-height: 1.15;
+  background: linear-gradient(90deg, var(--pink), var(--yellow), var(--green), var(--cyan), var(--pink));
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: pop 1s .5s both, rainbow 5s linear infinite;
+  filter: drop-shadow(0 6px 20px #ff4fa388);
+}
+@keyframes rainbow { to { background-position: 300% 0 } }
+@keyframes pop { from { opacity: 0; transform: scale(.4) translateY(30px) } to { opacity: 1; transform: none } }
+
+.typing { font-size: clamp(1.1rem, 3.5vw, 1.6rem); min-height: 2.2em; color: #ffe9a8; }
+.cursor { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0 } }
+
+.scroll-down {
+  margin-top: 20px; color: var(--white); text-decoration: none;
+  padding: 10px 22px; border: 2px dashed #fff6; border-radius: 99px;
+  animation: bounce 1.6s infinite;
+}
+@keyframes bounce { 50% { transform: translateY(8px) } }
+
+/* ===== SECTION ===== */
+.section { padding: 80px 18px; max-width: 980px; margin: 0 auto; text-align: center; }
+.section h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin-bottom: 8px; }
+.sub { opacity: .8; margin-bottom: 30px; }
+
+/* ===== KUE ===== */
+.cake-wrap { display: flex; justify-content: center; padding: 50px 0 20px; }
+.cake { position: relative; width: 260px; height: 240px; }
+.plate {
+  position: absolute; bottom: -14px; left: -30px; right: -30px; height: 20px;
+  background: linear-gradient(#eee, #bbb); border-radius: 50%;
+  box-shadow: 0 12px 20px #0006;
+}
+.layer { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 12px 12px 6px 6px; }
+.l1 { bottom: 0; width: 260px; height: 80px; background: linear-gradient(#8b4a2b, #5e2f18); }
+.l2 { bottom: 80px; width: 200px; height: 70px; background: linear-gradient(#ff8fc4, #ff4fa3); }
+.l3 { bottom: 150px; width: 140px; height: 60px; background: linear-gradient(#fff5c2, #ffd23f); }
+.drip {
+  position: absolute; top: 0; left: 0; right: 0; height: 22px;
+  background:
+    radial-gradient(circle at 10% 100%, #fff 10px, transparent 11px),
+    radial-gradient(circle at 35% 100%, #fff 12px, transparent 13px),
+    radial-gradient(circle at 60% 100%, #fff 9px, transparent 10px),
+    radial-gradient(circle at 85% 100%, #fff 12px, transparent 13px);
+  background-color: #fff; border-radius: 12px 12px 0 0;
+}
+.candles {
+  position: absolute; bottom: 205px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 14px; z-index: 3;
+}
+.candle {
+  position: relative; width: 12px; height: 52px; border-radius: 3px;
+  background: repeating-linear-gradient(135deg, var(--cyan) 0 6px, #fff 6px 12px);
+}
+.candle:nth-child(2n) { background: repeating-linear-gradient(135deg, var(--pink) 0 6px, #fff 6px 12px); }
+.flame {
+  position: absolute; left: 50%; top: -26px; margin-left: -7px;
+  width: 14px; height: 24px;
+  background: radial-gradient(circle at 50% 70%, #fff6b0, #ffb300 60%, #ff5722);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  box-shadow: 0 0 18px 6px #ffb30088;
+  animation: flicker .25s infinite alternate;
+  transition: opacity .3s, transform .3s;
+}
+@keyframes flicker { from { transform: scale(1) rotate(-3deg) } to { transform: scale(1.1, .94) rotate(3deg) } }
+.candle.out .flame { opacity: 0; transform: scale(.2); animation: none; }
+.candle.out::after {
+  content: ""; position: absolute; left: 50%; top: -34px; width: 6px; height: 6px;
+  background: #fff9; border-radius: 50%; animation: smoke 1.6s ease-out forwards;
+}
+@keyframes smoke { to { transform: translate(8px, -50px) scale(5); opacity: 0 } }
+
+/* ===== TOMBOL ===== */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
+.btn {
+  font-family: inherit; font-size: 1.05rem; font-weight: 600; color: #fff;
+  background: linear-gradient(135deg, var(--pink), #ff7a45);
+  border: 0; padding: 13px 26px; border-radius: 99px; cursor: pointer;
+  box-shadow: 0 8px 20px #ff4fa355; transition: transform .15s;
+}
+.btn:hover { transform: translateY(-3px) scale(1.04); }
+.btn:active { transform: scale(.96); }
+.btn.ghost { background: #ffffff1a; box-shadow: none; border: 1px solid #fff4; }
+.blow-msg { margin-top: 22px; min-height: 2em; font-family: "Pacifico", cursive; font-size: 1.5rem; color: var(--yellow); }
+
+/* ===== KARTU DOA ===== */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.card { perspective: 900px; height: 210px; cursor: pointer; }
+.card-in { position: relative; width: 100%; height: 100%; transition: transform .7s; transform-style: preserve-3d; }
+.card.flip .card-in { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 20px; border-radius: 20px;
+  box-shadow: 0 10px 25px #0005;
+}
+.front { background: linear-gradient(135deg, var(--c1), var(--c2)); }
+.front .emo { font-size: 3.6rem; }
+.front b { font-size: 1.3rem; }
+.back { background: #ffffff14; border: 1px solid #fff3; backdrop-filter: blur(6px); transform: rotateY(180deg); font-size: 1.05rem; line-height: 1.5; }
+
+/* ===== DINDING UCAPAN ===== */
+.wish-form { display: flex; flex-direction: column; gap: 12px; max-width: 520px; margin: 0 auto 30px; }
+.wish-form input, .wish-form textarea {
+  font-family: inherit; font-size: 1rem; color: #fff;
+  background: #ffffff14; border: 1px solid #fff4; border-radius: 14px; padding: 13px 16px; resize: vertical;
+}
+.wish-form input::placeholder, .wish-form textarea::placeholder { color: #fff9; }
+.wish-form input:focus, .wish-form textarea:focus { outline: 2px solid var(--cyan); }
+.wall-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; text-align: left; }
+.note {
+  background: var(--n, var(--yellow)); color: #2b1b4a; padding: 18px; border-radius: 6px 6px 18px 6px;
+  box-shadow: 4px 8px 16px #0005; transform: rotate(var(--r, 0deg)); animation: pop .5s both;
+}
+.note p { margin-bottom: 10px; word-break: break-word; }
+.note small { font-weight: 700; }
+
+.footer { text-align: center; padding: 50px 16px 70px; display: flex; flex-direction: column; gap: 18px; align-items: center; }
+
+/* ===== BALON ===== */
+.balloon {
+  position: absolute; bottom: -140px; border-radius: 50% 50% 48% 48%;
+  pointer-events: auto; cursor: pointer;
+  animation: floatUp linear forwards;
+}
+.balloon::after {
+  content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 50px; background: #fff7;
+}
+.balloon::before {
+  content: ""; position: absolute; top: 14%; left: 18%; width: 18%; height: 22%;
+  background: #fff7; border-radius: 50%; transform: rotate(30deg);
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) translateX(0) }
+  50% { transform: translateY(-60vh) translateX(25px) }
+  100% { transform: translateY(-125vh) translateX(-15px) }
+}
+
+@media (max-width: 480px) {
+  .cake { transform: scale(.85); }
+  .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

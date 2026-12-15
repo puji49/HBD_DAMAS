@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Selamat Ulang Tahun Mas Tomi 🎉</title>
+  <meta name="description" content="Ada kejutan spesial untuk Mas Tomi. Buka kadonya!" />
+  <meta property="og:title" content="Selamat Ulang Tahun, Mas Tomi! 🎂" />
+  <meta property="og:description" content="Ada kejutan spesial untuk Mas Tomi. Buka kadonya!" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="fx"></canvas>
+  <div id="balloons" aria-hidden="true"></div>
+
+  <!-- LAYAR KADO -->
+  <section id="gift-screen">
+    <p class="gift-hint">Psst... ada kejutan untuk seseorang 🤫</p>
+    <button id="gift-btn" class="gift" aria-label="Buka kado">
+      <span class="gift-lid"></span>
+      <span class="gift-box"></span>
+      <span class="gift-ribbon"></span>
+    </button>
+    <p class="gift-tap">Ketuk kadonya, Mas Tomi! 👆</p>
+  </section>
+
+  <!-- KONTEN UTAMA -->
+  <main id="main" class="hidden">
+    <header class="hero">
+      <p class="pre">🎉 Happy Birthday 🎉</p>
+      <h1 class="title">
+        <span class="line1">Selamat Ulang Tahun</span>
+        <span class="line2" id="nama">Mas Tomi</span>
+      </h1>
+      <p class="typing"><span id="typed"></span><span class="cursor">|</span></p>
+      <a href="#cake" class="scroll-down">Gulir ke bawah ⬇</a>
+    </header>
+
+    <section id="cake" class="section">
+      <h2>Saatnya Tiup Lilin! 🕯️</h2>
+      <p class="sub">Pejamkan mata, buat permintaan, lalu tiup lilinnya.</p>
+
+      <div class="cake-wrap">
+        <div class="cake">
+          <div class="candles" id="candles">
+            <div class="candle"><i class="flame"></i></div>
+            <div class="candle"><i class="flame"></i></div>
+            <div class="candle"><i class="flame"></i></div>
+            <div class="candle"><i class="flame"></i></div>
+            <div class="candle"><i class="flame"></i></div>
+          </div>
+          <div class="layer l3"><span class="drip"></span></div>
+          <div class="layer l2"><span class="drip"></span></div>
+          <div class="layer l1"></div>
+          <div class="plate"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="blow-btn" class="btn">💨 Tiup Lilin</button>
+        <button id="mic-btn" class="btn ghost">🎤 Tiup Beneran (pakai mic)</button>
+        <button id="music-btn" class="btn ghost">🎵 Musik: ON</button>
+      </div>
+      <p id="blow-msg" class="blow-msg"></p>
+    </section>
+
+    <section id="doa" class="section">
+      <h2>Doa &amp; Harapan Untukmu 💌</h2>
+      <p class="sub">Ketuk kartunya untuk membuka.</p>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section id="wall" class="section">
+      <h2>Dinding Ucapan 📝</h2>
+      <p class="sub">Tulis ucapan untuk Mas Tomi. Ucapan tersimpan di browser ini.</p>
+      <form id="wish-form" class="wish-form">
+        <input id="w-name" type="text" maxlength="30" placeholder="Nama kamu" required />
+        <textarea id="w-text" maxlength="200" rows="3" placeholder="Tulis ucapan ulang tahun..." required></textarea>
+        <button class="btn" type="submit">Kirim Ucapan 🚀</button>
+      </form>
+      <div id="wall-list" class="wall-list"></div>
+    </section>
+
+    <footer class="footer">
+      <p>Dibuat dengan ❤️ untuk <b id="nama2">Mas Tomi</b></p>
+      <button id="party-btn" class="btn">🎆 Pesta Lagi!</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
