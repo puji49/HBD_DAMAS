@@ -2,7 +2,7 @@
    ✏️ EDIT DI SINI: nama, pesan, dan doa
    ============================================================ */
 const CONFIG = {
-  nama: "Mas Tomi",
+  nama: "Mas Damas",
 
   // Teks yang diketik otomatis di halaman utama
   pesanKetik: [
